@@ -1,25 +1,45 @@
-# =========================
+# ==================================================
 # Parallel Psalms
 # Author: Jane Sieters
-# Date last edited: 08 june 2026
+# Date created: 08 june 2026
 # Version: 1.0
-# =========================
+#
+# Steps:
+#   1. Load project configuration and functions
+#   2. Check if raw corpus already exists
+#   3. Query Sefaria API per psalm
+#   4. Build structured dataframe
+#   5. Save raw corpus
+#
+# ==================================================
 # Script: R/01_download_psalms
-# =========================
+# ==================================================
 
-source(here::here("R", "00_config.R"))
-source(here::here("R", "utils.R"))
+source(here::here("R", "packages.R"))
+source(here::here("R", "paths.R"))
+source(here::here("R", "functions.R"))
+
 
 target_file <- file.path(
   paths$raw,
   "psalms_raw.rds"
 )
 
+
+# ------------------------------------------------------------
+# Stop if already exists
+# ------------------------------------------------------------
+
 if(file.exists(target_file)) {
   
   log_message("Raw corpus already exists.")
   
 } else {
+  
+  
+  # ----------------------------------------------------------
+  # Fetch single psalm from Sefaria API
+  # ----------------------------------------------------------
   
   get_psalm <- function(psalm_number) {
     
@@ -37,23 +57,36 @@ if(file.exists(target_file)) {
       text_he = x$he,
       stringsAsFactors = FALSE
     )
-    
   }
   
-  log_message("Downloading Psalms")
   
-  psalms_df <- purrr::map_dfr(
+  # ----------------------------------------------------------
+  # Download full Psalter (1–150)
+  # ----------------------------------------------------------
+  
+  log_message("Downloading Psalms from Sefaria")
+  
+  psalms_raw <- purrr::map_dfr(
     1:150,
     get_psalm
   )
   
+  
+  # ----------------------------------------------------------
+  # Save raw corpus
+  # ----------------------------------------------------------
+  
   save_checkpoint(
-    psalms_df,
+    psalms_raw,
     target_file
   )
   
-  rm(psalms_df)
   
+  # ----------------------------------------------------------
+  # Cleanup
+  # ----------------------------------------------------------
+  
+  rm(psalms_raw)
   gc()
   
 }

@@ -1,0 +1,30 @@
+[] clean scripts 
+  [v] 00_config.R (=paths.R)
+  [v] 01_download_psalms.R
+  [v] 02_clean_psalms.R ->> ask for whole improved script
+  [] 03_tokenize_words.R
+      03.1 content words for lexical links (exclude: conjunctions, prepositions, particles, negative adverbs, pronouns)
+      03.2 words and morphology for morphological links (part of speech, gender, number, and conjugation)
+      03.3 >1 lexemes for phrasal linksn (may include conjunctions, prepositions, particles, negative adverbs, and pronouns)
+      03.4 dataset for thematic links (manually, this may inlcude repetition of the same idea or an allusion to the same passage)
+      03.5 dataset with structure and themes for genre links
+      03.6 superscript verses for supercript links (manually)
+  [] 04_build_indices.R
+      [] add dataframe with new column that defines the function of the word
+      [] index per link criterion?
+  [] 05_similariy_analysis.R
+  [] functions.R
+  [v] packages.R
+  [] run_pipeline.R
+[] stopwords list to functions
+[] update superscript list (of Asaph, of sons of Korah, of Salomon, maskil, tephila)
+
+
+
+Linking criteria:
+(1) Lexical links:  The repetition of any morphological form of a particular root. I do not include conjunctions, prepositions, particles, negative adverbs, or pronouns, since these are often incidental.
+(2) Morphological links:  The repetition of a root in the same morphological form, including part of speech, gender, number, and conjugation (if a verb).
+(3) Phrasal links:  The repetition of at least two lexemes used within the same clause. Phrasal links may include conjunctions, prepositions, particles, negative adverbs, and pronouns when they are used to construct a recognizably corresponding phrase.
+(4) Thematic links:  The repetition of essential content or subject matter within a psalm. This may include repetition of the same idea or an allusion to the same passage.
+(5) Structural/Genre links:  The correspondence in structure on the level of the whole psalm. Often these correspond with modern, form-critical categories (e.g., lament, praise, thanksgiving), but at other times they do not (e.g., a chiastic structure).
+(6) Superscript links:  The correspondence of superscripts. Corresponding superscript elements include the same designation of an associated figure (e.g., David), psalm type (e.g., מזמור(, and/or the same root.

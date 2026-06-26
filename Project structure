@@ -1,0 +1,147 @@
+PSALMS PROJECT STRUCTURE
+========================
+
+psalms-project/
+
+│
+├── data/
+│   │
+│   ├── raw/
+│   │   └── psalms_raw.rds
+│   │       - Raw Hebrew text downloaded from Sefaria
+│   │
+│   ├── interim/
+│   │   ├── psalms_clean.rds
+│   │   │   - Cleaned Hebrew text
+│   │   │   - Markup removed
+│   │   │   - Unicode normalized
+│   │   │
+│   │   ├── words.rds
+│   │   │   - Tokenized word-level dataset
+│   │   │
+│   │   └── content_words.rds
+│   │       - Tokenized dataset with stopwords/function words removed
+│   │
+│   ├── processed/
+│   │   ├── word_freq.rds
+│   │   │   - Word frequencies per psalm
+│   │   │
+│   │   ├── lexical_index.rds
+│   │   │   - Word occurrence index
+│   │   │   - Links words to psalm and verse
+│   │   │
+│   │   └── lexical_summary.rds
+│   │       - Summarized lexical similarity results
+│   │
+│   └── exports/
+│       └── psalm_pairs_base.rds
+│           - Master table containing all psalm pairs
+│           - Used to fill lexical, morphological, phrase,
+│             structural, thematic, and superscript links
+│
+│
+├── R/
+│   │
+│   ├── packages.R
+│   │   Purpose:
+│   │   - Load required R packages
+│   │   - Install missing packages
+│   │
+│   ├── paths.R
+│   │   Purpose:
+│   │   - Define project directories
+│   │   - Create folders if missing
+│   │
+│   ├── functions.R
+│   │   Purpose:
+│   │   - Shared reusable functions
+│   │   - Logging
+│   │   - Saving checkpoints
+│   │   - Hebrew cleaning functions
+│   │   - Stopword definitions
+│   │
+│   │
+│   ├── 01_download_psalms.R
+│   │   Purpose:
+│   │   - Download Hebrew Psalms from Sefaria API
+│   │
+│   │   Input:
+│   │   - Sefaria API
+│   │
+│   │   Output:
+│   │   - data/raw/psalms_raw.rds
+│   │
+│   │
+│   ├── 02_clean_psalms.R
+│   │   Purpose:
+│   │   - Remove HTML markup
+│   │   - Remove cantillation/vowel marks
+│   │   - Normalize Hebrew characters
+│   │
+│   │   Input:
+│   │   - psalms_raw.rds
+│   │
+│   │   Output:
+│   │   - psalms_clean.rds
+│   │
+│   │
+│   ├── 03_tokenize_words.R
+│   │   Purpose:
+│   │   - Split verses into word tokens
+│   │   - Create word-level corpus
+│   │   - Create content-word corpus
+│   │
+│   │   Input:
+│   │   - psalms_clean.rds
+│   │
+│   │   Output:
+│   │   - words.rds
+│   │   - content_words.rds
+│   │
+│   │
+│   ├── 04_build_indices.R
+│   │   Purpose:
+│   │   - Build lexical analysis datasets
+│   │
+│   │   Input:
+│   │   - words.rds
+│   │
+│   │   Output:
+│   │   - word_freq.rds
+│   │   - lexical_index.rds
+│   │
+│   │
+│   ├── 05_similarity_analysis.R
+│   │   Purpose:
+│   │   - Calculate psalm similarity
+│   │   - Detect lexical links
+│   │   - Calculate enrichment scores
+│   │
+│   │   Input:
+│   │   - words.rds
+│   │   - psalm_pairs_base.rds
+│   │
+│   │   Output:
+│   │   - lexical similarity table
+│   │
+│
+├── output/
+│   │
+│   ├── tables/
+│   │   - Final analysis tables
+│   │
+│   ├── figures/
+│   │   - Visualizations
+│   │
+│   └── logs/
+│       - Pipeline execution logs
+│
+│
+├── run_pipeline.R
+│   Purpose:
+│   - Run the complete analysis pipeline
+│
+│
+└── README.md
+    - Project documentation
+    - To_Do List
